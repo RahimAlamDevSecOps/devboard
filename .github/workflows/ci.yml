@@ -37,7 +37,7 @@ jobs:
         run: npm run test
       # Build & push means login to dockerhub and push the image to dockerhub registry
       - name: Login to dockerhub
-        uses: docker/login-actions@v4
+        uses: docker/login-action@v4
         with:
           username: ${{vars.DOCKERHUB_USERNAME}}
           password: ${{secrets.DOCKERHUB_TOKEN}}
