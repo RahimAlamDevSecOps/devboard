@@ -13,22 +13,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/Checkout@v7
+        uses: actions/checkout@v7
         # Before linting step first we need to setup nodejs
       - name: Setup nodejs
         uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: frontend\package-lock.json
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install Packages
+        working-directory: ./frontend
         run: npm ci
 
       - name: Run Linter
+        working-directory: ./frontend
         run: npm run lint
       
       - name: Run Test
+        working-directory: ./frontend
         run: npm run test
       # -Build
       # - Push
