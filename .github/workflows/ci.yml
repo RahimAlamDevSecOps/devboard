@@ -19,10 +19,12 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
+          cache: npm # Node Package Manager, the default package manager for Node.js used to install, manage, and share JavaScript packages.
+          # Adding path of package-lock.json is compulsory
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install Packages
+        # Adding working directory is must
         working-directory: ./frontend
         run: npm ci
 
@@ -33,8 +35,19 @@ jobs:
       - name: Run Test
         working-directory: ./frontend
         run: npm run test
-      # -Build
-      # - Push
+      # Build & push means login to dockerhub and push the image to dockerhub registry
+      - name: Login to dockerhub
+        uses: docker/login-actions@v4
+        with:
+          username: ${{vars.DOCKERHUB_USERNAME}}
+          password: ${{secrets.DOCKERHUB_TOKEN}}
+      - name: Docker build and push
+        uses: docker/build-push-action@v7
+        with:
+        context: ./frontend
+        file: .frontend/Dockerfile
+        push: true
+        tags: ${{vars.DOCKERHUB_USERNAME}}/devboard-frontend:latest
 
 #  backend:
 #     steps:
