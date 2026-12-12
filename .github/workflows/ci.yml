@@ -59,9 +59,9 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-        go-version: '1.26.0'
-        go-version-file: backend/go.mod
-        cache-dependency-path: backend/go.sum
+        go-version: '1.23'
+        go-version-file: 'go.mod'
+        cache-dependency-path: go.sum
         # Go linting includes both Go Formatter and Go Vet steps
       - name: Run Go Formatter
         run: go fmt
