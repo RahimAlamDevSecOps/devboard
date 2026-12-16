@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false # If one version fails, pipeline should not stop
       matrix: 
-        go: ['1.22', '1.23', '1.24']
+        go: ['1.26', '1.26.0', '1.26.1']
 
     steps:
       - name: Code checkout
