@@ -4,17 +4,18 @@
 name: CI
 
 on:
-  push:
+  workflow_dispatch:
     
-    paths:
-      - '**'
-      - '!.github/workflows/**'
-    branches: [master]
+    # paths:
+    #   - '**'
+    #   - '!.github/workflows/**'
+    # branches: [feature]
 
 jobs:
-  frontend:
+  Lint-frontend:
     # Github runner
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -45,15 +46,9 @@ jobs:
         with:
           username: ${{vars.DOCKERHUB_USERNAME}}
           password: ${{secrets.DOCKERHUB_TOKEN}}
-      - name: Docker build and push
-        uses: docker/build-push-action@v7
-        with:
-          context: ./frontend
-          file: ./frontend/Dockerfile
-          push: true
-          tags: ${{vars.DOCKERHUB_USERNAME}}/devboard-frontend:latest
+      
 
-  backend:
+  Lint-backend:
     # Github runner
     runs-on: ubuntu-latest
     steps:
@@ -67,17 +62,25 @@ jobs:
           cache-dependency-path: backend/go.sum
         # Go linting includes both Go Formatter and Go Vet steps
       - name: Run Go Formatter
-        run: go fmt
+        run: go fmt ./...
         working-directory: backend
 
       - name: Run Go Vet
-        run: go vet
+        run: go vet ./...
         working-directory: backend
         # Add a Go Test step after Go linting
       - name: Run Go Test
         run: go test
         working-directory: backend
-        # Login to dockerhub and push image to dockerhub registry.
+
+  Build-and-push:
+    needs: [Lint-frontend, Lint-backend]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        folder: ['frontend','backend']
+    steps:
+           # Login to dockerhub and push image to dockerhub registry.
       - name: Login to Dockerhub
         uses: docker/login-action@v4
         with:
@@ -91,9 +94,9 @@ jobs:
           file: ./backend/Dockerfile
           # push: true is required in the docker/build-push-action step when you want to upload your Docker image to a container registry, such as Docker Hub or GHCR.
           push: true
-          tags: ${{vars.DOCKERHUB_USERNAME}}/devboard-backend:latest
+          tags: ${{vars.DOCKERHUB_USERNAME}}/devboard-${{matrix.folder}}:latest
   
   deploy:
-    needs: [frontend,backend]
+    needs: [Lint-frontend,Lint-backend,Build-and-push]
     uses: ./.github/workflows/cd.yml
     secrets: inherit
