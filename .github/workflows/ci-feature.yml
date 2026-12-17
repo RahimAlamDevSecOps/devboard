@@ -1,7 +1,7 @@
 # Goal- I have to Lint, Build, Test the code for Frontend & Backend
 # Then Push the images to DockerHub
 
-name: CI
+name: CI-feature
 
 on:
   # push:
