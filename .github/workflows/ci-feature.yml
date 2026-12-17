@@ -4,14 +4,14 @@
 name: CI-feature
 
 on:
-  push:
-  
-    
+  push:  
   #   paths:
   #     - '**'
   #      - '!.github/workflows/**'
      branches: [feature]
   # workflow_dispatch:
+  schedule:
+    - cron: '16 11 * * *'
 
 jobs:
   Lint-frontend:
