@@ -8,9 +8,7 @@ on:
 jobs:
     dependency-scan:
         runs-on: ubuntu-latest
-        strategy:
-            matrix:
-                go: ['1.24', '1.25', '1.26']
+        
         steps:
             - name: Code Checkout
               uses: actions/checkout@v7
@@ -18,14 +16,14 @@ jobs:
             - name: Setup Go
               uses: actions/setup-go@v6
               with:
-                go-version: ${{matrix.go}}
+                go-version: 1.26
                 go-version-file: backend/go.mod
                 cache-dependency-path: backend/go.sum
 
             - name: Scan Go Dependency
               uses: golang/govulncheck-action@v1
               with:
-                go-version-input: ${{matrix.go}}
+                go-version-input: 1.26
                 go-package: ./...
                 work-dir: backend
                 cache-dependency-path: backend/go.sum
