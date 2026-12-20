@@ -27,6 +27,13 @@ jobs:
                 go-package: ./...
                 work-dir: backend
                 cache-dependency-path: backend/go.sum
+
+            - name: Install Govulncheck
+              run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+
+            - name: GoVulncheck
+              run: govulncheck ./...
+              working-directory: backend
             
             
             - name: Setup nodeJs
