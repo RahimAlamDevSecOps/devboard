@@ -21,6 +21,11 @@ jobs:
 
             - name: Scan Go Dependency
               uses: golang/govulncheck-action@v1
+              with:
+                go-version-input: '1.24'
+                go-package: ./...
+                working-directory: backend
+            
 
             - name: GoVulncheck
               run: govulncheck ./...
