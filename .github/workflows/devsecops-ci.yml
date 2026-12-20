@@ -8,4 +8,4 @@ jobs:
 
     # code stage (with Shift left)
     code-quality:
-        uses: ./.github/workflow/code-quality.yml
+        uses: ./.github/workflows/code-quality.yml
