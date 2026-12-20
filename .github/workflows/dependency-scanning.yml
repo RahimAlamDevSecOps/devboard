@@ -27,6 +27,7 @@ jobs:
                 go-package: ./...
                 work-dir: backend
                 cache-dependency-path: backend/go.sum
+                #Note: Go lang version upgrade:golang.org/x/net v0.59.0 to go get golang.org/x/net@v0.64.0 // synchronize dependency: go mod tidy. This cleans up and synchronizes your go.mod and go.sum files.
 
             - name: Install Govulncheck
               run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
