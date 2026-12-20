@@ -37,12 +37,12 @@ jobs:
               run: go fmt ./...
 
             - name: Run Go vet
+              run: go vet ./...
               working-directory: ./backend
-              run: run vet ./... 
 
             - name: Run Go Test
-              working-directory: ./backend
               run: go test ./...
+              working-directory: ./backend
 
 
 
