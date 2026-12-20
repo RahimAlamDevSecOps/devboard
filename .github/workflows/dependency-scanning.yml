@@ -34,7 +34,7 @@ jobs:
 
             - name: GoVulncheck
               continue-on-error: true
-              run: govulncheck ./... > govulncheck-report.txt
+              run: govulncheck ./... > dependency-report.txt
               working-directory: backend
             
             - name: Setup nodeJs
