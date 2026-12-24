@@ -49,15 +49,17 @@ jobs:
               working-directory: frontend
             
             - name: Run npm audit
-              run: npm audit --audit-level=high
+              run: npm audit --audit-level=high > ..reports/npm-audit-reort.txt 2>&1
               working-directory: frontend
             
             - name: Upload Report to Artifacts
               if: always() # Ensure uploads even if test fails
               uses: actions/upload-artifact@v4
               with:
-                name: reports/dependecy-report.txt
+                name: dependency-scan-reports
+                path: reports/
                 retention-days: 5
+                if-no-files-found: warn
 
 
 
