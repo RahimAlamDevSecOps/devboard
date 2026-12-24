@@ -49,7 +49,7 @@ jobs:
               working-directory: frontend
             
             - name: Run npm audit
-              run: npm audit --audit-level=high > ..reports/npm-audit-reort.txt 2>&1
+              run: npm audit --audit-level=high > ..reports/npm-audit-report.txt 2>&1
               working-directory: frontend
             
             - name: Upload Report to Artifacts
