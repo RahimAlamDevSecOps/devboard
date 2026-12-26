@@ -1,1 +1,24 @@
 # Goal: Ensure the docker files and docker images are security tested.
+
+name: Docker Scan
+
+on:
+    workflow_call:
+
+jobs:
+    docker-file-lint-and-scan:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false # GitHub continues running all matrix jobs, even if one fails, so you can see all results before the workflow ends
+            matrix:
+                folders: ['frontend', 'backend']
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: ${{matrix.folders}} Dockerfile lint
+              uses: hadolint/hadolint-action@v3.1.0
+              with:
+                dockerfile: ${{matrix.folders}}/Dockerfile
+    
+    
