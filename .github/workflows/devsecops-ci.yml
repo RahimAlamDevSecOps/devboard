@@ -20,3 +20,4 @@ jobs:
     # Dockerfile checks
     dockerfile-checks:
         uses: ./.github/workflows/docker-scan.yml
+        secrets: inherit
