@@ -21,3 +21,8 @@ jobs:
     dockerfile-checks:
         uses: ./.github/workflows/docker-scan.yml
         secrets: inherit
+
+    #SonarQube Scanning
+    SonarQube-Scanning:
+        uses: ./.github/workflows/sonar-scan.yml
+        secrets: inherit
