@@ -1,0 +1,41 @@
+# Goal: Build and Push docker image
+name: Build and Push
+
+on:
+    workflow_call:
+jobs:
+    Build-and-push:
+    
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                folder: ['frontend','backend']
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+                # Login to dockerhub and push image to dockerhub registry.
+            - name: Login to Dockerhub
+              uses: docker/login-action@v4
+              with:
+                username: ${{vars.DOCKERHUB_USERNAME}}
+                password: ${{secrets.DOCKERHUB_TOKEN}}
+
+            - name: Docker build image and push
+              uses: docker/build-push-action@v7
+              with:
+                context: ./${{matrix.folder}}
+                # push: true is required in the docker/build-push-action step when you want to upload your Docker image to a container registry, such as Docker Hub or GHCR.
+                push: true
+                tags: ${{vars.DOCKERHUB_USERNAME}}/devboard-${{matrix.folder}}:latest
+            
+        
+    
+      
+       
+           
+      
+        
+        
+        
+      
+          

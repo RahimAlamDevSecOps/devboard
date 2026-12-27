@@ -26,3 +26,14 @@ jobs:
     SonarQube-Scanning:
         uses: ./.github/workflows/sonar-scan.yml
         secrets: inherit
+
+    # Code Test
+    code-test:
+        uses: ./.github/workflows/code-test.yml
+        secrets: inherit
+    # Push to docker hub
+    docker-build-push:
+        uses: ./.github/workflows/docker-build-push.yml
+        needs: [code-quality,code-test,SonarQube-Scanning,dockerfile-checks,dependency-scan,secrets-scanning]
+        secrets: inherit
+    

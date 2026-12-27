@@ -1,0 +1,45 @@
+# Goal: To test the goal before docker push
+name: Code Test
+
+on:
+    workflow_call:
+jobs:
+    test-frontend:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Code Checkout
+              uses: actions/checkout@v7
+
+            - name: Setup nodejs
+              uses: actions/setup-node@v7
+              with:
+                node-version: 24
+                cache: npm # Node Package Manager, the default package manager for Node.js used to install, manage, and share JavaScript packages.
+                 # Adding path of package-lock.json is compulsory
+                cache-dependency-path: frontend/package-lock.json
+
+            - name: Install Packages
+             # Adding working directory is must
+              working-directory: ./frontend
+              run: npm ci
+
+            - name: Code Test
+              run: npm run test 
+              working-directory: frontend
+    test-backend:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v7
+              
+            - name: Setup Go
+              uses: action/setup-go@v6
+              with:
+                go-version-file: backend/go.mod
+                cache-dependency-path: backend/go.mod
+
+            - name: Run Go Test
+              run: go test ./...
+              working-directory: backend
+
+
